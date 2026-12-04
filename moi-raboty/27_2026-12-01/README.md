@@ -7,3 +7,5 @@
 - [graph74.html](graph74.html)
 - [flow.py](flow.py)
 - [pert.py](pert.py)
+
+[Скачанная копия работы](sdanaya-rabota.docx)

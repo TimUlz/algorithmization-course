@@ -5,3 +5,5 @@
 ## Файлы
 
 - [graph71.html](graph71.html)
+
+[Скачанная копия работы](sdanaya-rabota.docx)

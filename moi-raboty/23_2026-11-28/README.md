@@ -6,3 +6,5 @@
 
 - [Лабораторная работа — Записи, множества и строки.docx](Лабораторная%20работа%20—%20Записи,%20множества%20и%20строки.docx)
 - [lab_records_sets_strings.py](lab_records_sets_strings.py)
+
+[Скачанная копия работы](sdanaya-rabota.docx)

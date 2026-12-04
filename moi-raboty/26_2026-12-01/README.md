@@ -7,3 +7,5 @@
 - [graph73.html](graph73.html)
 - [traversal.py](traversal.py)
 - [floyd.py](floyd.py)
+
+[Скачанная копия работы](sdanaya-rabota.docx)

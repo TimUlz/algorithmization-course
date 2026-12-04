@@ -6,3 +6,5 @@
 
 - [main.rs](main.rs)
 - [rust-output.png](rust-output.png)
+
+[Скачанная копия работы](sdanaya-rabota.docx)
