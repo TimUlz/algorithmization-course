@@ -1,0 +1,154 @@
+<!doctype html><meta charset="utf-8"><body style="font-family:Arial;color:#000000;font-size:11pt">
+<h1 style="color:#000000">Тема 7.4. Максимальный поток и критический путь</h1>
+<p style="color:#000000">Ульзутуев Тимофей, группа 9/3-РПО-24/1. Основы алгоритмизации и программирования.</p>
+<h2 style="color:#000000">Задача 1. Максимальный поток в водопроводной сети</h2>
+<p style="color:#000000">Пути S→A→C→T, S→B→C→T, S→B→T добавляют 2, 2 и 1 единицу. На первом пути узкие места — S→A и A→C (по 2), на втором — B→C и остаток C→T (по 2), на третьем — остаток S→B и B→T (по 1). Разрез по исходящим дугам из S имеет ёмкость 2 + 3 = 5, поэтому поток 5 максимален.</p>
+<h2 style="color:#000000">Задача 2. Критический путь на 13 дней</h2>
+<table style="border-collapse:collapse;font-size:10pt">
+<tr><th style="border:1px solid #999;padding:4px;color:#000000">Вершина</th><th style="border:1px solid #999;padding:4px;color:#000000">Ранний срок</th><th style="border:1px solid #999;padding:4px;color:#000000">Поздний срок</th></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">1</td><td style="border:1px solid #999;padding:4px;color:#000000">0</td><td style="border:1px solid #999;padding:4px;color:#000000">0</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">2</td><td style="border:1px solid #999;padding:4px;color:#000000">4</td><td style="border:1px solid #999;padding:4px;color:#000000">4</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">3</td><td style="border:1px solid #999;padding:4px;color:#000000">6</td><td style="border:1px solid #999;padding:4px;color:#000000">6</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">4</td><td style="border:1px solid #999;padding:4px;color:#000000">10</td><td style="border:1px solid #999;padding:4px;color:#000000">10</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">5</td><td style="border:1px solid #999;padding:4px;color:#000000">13</td><td style="border:1px solid #999;padding:4px;color:#000000">13</td></tr>
+</table>
+<p style="color:#000000">При обратном проходе от 5 через 4 к 3 обнаруживаются две критические ветви к вершине 3: 1→3 и 1→2→3. Оба пути 1→3→4→5 и 1→2→3→4→5 имеют длительность 13. Ненулевые резервы у 2→4 и 3→5, по 3 дня. Остальные дуги имеют нулевой резерв.</p>
+<h2 style="color:#000000">Задача 3. Максимальный поток вручную</h2>
+<table style="border-collapse:collapse;font-size:10pt">
+<tr><th style="border:1px solid #999;padding:4px;color:#000000">Шаг</th><th style="border:1px solid #999;padding:4px;color:#000000">Путь</th><th style="border:1px solid #999;padding:4px;color:#000000">Узкое место</th><th style="border:1px solid #999;padding:4px;color:#000000">Прибавка</th><th style="border:1px solid #999;padding:4px;color:#000000">Поток</th></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">1</td><td style="border:1px solid #999;padding:4px;color:#000000">S→A→C→T</td><td style="border:1px solid #999;padding:4px;color:#000000">A→C и C→T</td><td style="border:1px solid #999;padding:4px;color:#000000">2</td><td style="border:1px solid #999;padding:4px;color:#000000">2</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">2</td><td style="border:1px solid #999;padding:4px;color:#000000">S→B→D→T</td><td style="border:1px solid #999;padding:4px;color:#000000">S→B</td><td style="border:1px solid #999;padding:4px;color:#000000">3</td><td style="border:1px solid #999;padding:4px;color:#000000">5</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">3</td><td style="border:1px solid #999;padding:4px;color:#000000">S→A→B→D→T</td><td style="border:1px solid #999;padding:4px;color:#000000">остаток B→D</td><td style="border:1px solid #999;padding:4px;color:#000000">1</td><td style="border:1px solid #999;padding:4px;color:#000000">6</td></tr>
+</table>
+<p style="color:#000000">В конце насыщены S→B, A→C, B→D и C→T. В остаточной сети из S достижимы S, A, B. Разрез отделяет их от C, D, T. Его ёмкость равна c(A,C) + c(B,D) = 2 + 4 = 6. Так как полученный поток равен ёмкости разреза, он максимален.</p>
+<pre style="font-family:Courier New;color:#000000;font-size:9pt">from collections import deque
+
+
+def max_flow(edges, source, sink):
+    residual = {}
+    for u, v, capacity in edges:
+        residual.setdefault(u, {})
+        residual.setdefault(v, {})
+        residual[u][v] = capacity
+        residual[v].setdefault(u, 0)
+    total = 0
+    steps = []
+    while True:
+        parent = {source: None}
+        queue = deque([source])
+        while queue and sink not in parent:
+            u = queue.popleft()
+            for v, capacity in residual[u].items():
+                if capacity &gt; 0 and v not in parent:
+                    parent[v] = u
+                    queue.append(v)
+        if sink not in parent:
+            return total, steps, set(parent)
+        path = [sink]
+        while path[-1] != source:
+            path.append(parent[path[-1]])
+        path.reverse()
+        arcs = list(zip(path, path[1:]))
+        delta = min(residual[u][v] for u, v in arcs)
+        for u, v in arcs:
+            residual[u][v] -= delta
+            residual[v][u] += delta
+        total += delta
+        steps.append((path, delta, total))
+
+
+if __name__ == &quot;__main__&quot;:
+    edges = [(&quot;S&quot;, &quot;A&quot;, 4), (&quot;S&quot;, &quot;B&quot;, 3), (&quot;A&quot;, &quot;C&quot;, 2),
+             (&quot;A&quot;, &quot;B&quot;, 3), (&quot;B&quot;, &quot;D&quot;, 4), (&quot;C&quot;, &quot;D&quot;, 3),
+             (&quot;C&quot;, &quot;T&quot;, 2), (&quot;D&quot;, &quot;T&quot;, 5)]
+    total, steps, source_side = max_flow(edges, &quot;S&quot;, &quot;T&quot;)
+    for path, delta, subtotal in steps:
+        print(&quot; → &quot;.join(path), &quot;| узкое место:&quot;, delta, &quot;| поток:&quot;, subtotal)
+    cut = [(u, v, cap) for u, v, cap in edges
+           if u in source_side and v not in source_side]
+    print(&quot;Максимальный поток:&quot;, total)
+    print(&quot;Разрез:&quot;, cut)</pre>
+<h3 style="color:#000000">Вывод программы</h3>
+<pre style="font-family:Courier New;color:#000000;font-size:9pt">S → A → C → T | узкое место: 2 | поток: 2
+S → B → D → T | узкое место: 3 | поток: 5
+S → A → B → D → T | узкое место: 1 | поток: 6
+Максимальный поток: 6
+Разрез: [(&#x27;A&#x27;, &#x27;C&#x27;, 2), (&#x27;B&#x27;, &#x27;D&#x27;, 4)]</pre>
+<h2 style="color:#000000">Задача 4. Критические пути для второй сети</h2>
+<table style="border-collapse:collapse;font-size:10pt">
+<tr><th style="border:1px solid #999;padding:4px;color:#000000">Вершина</th><th style="border:1px solid #999;padding:4px;color:#000000">Расчёт раннего срока</th><th style="border:1px solid #999;padding:4px;color:#000000">Ранний срок</th><th style="border:1px solid #999;padding:4px;color:#000000">Поздний срок</th></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">1</td><td style="border:1px solid #999;padding:4px;color:#000000">Начало</td><td style="border:1px solid #999;padding:4px;color:#000000">0</td><td style="border:1px solid #999;padding:4px;color:#000000">0</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">2</td><td style="border:1px solid #999;padding:4px;color:#000000">0 + 7</td><td style="border:1px solid #999;padding:4px;color:#000000">7</td><td style="border:1px solid #999;padding:4px;color:#000000">7</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">3</td><td style="border:1px solid #999;padding:4px;color:#000000">0 + 6</td><td style="border:1px solid #999;padding:4px;color:#000000">6</td><td style="border:1px solid #999;padding:4px;color:#000000">6</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">4</td><td style="border:1px solid #999;padding:4px;color:#000000">max(7 + 4, 6 + 5)</td><td style="border:1px solid #999;padding:4px;color:#000000">11</td><td style="border:1px solid #999;padding:4px;color:#000000">11</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">5</td><td style="border:1px solid #999;padding:4px;color:#000000">max(6 + 8, 11 + 4)</td><td style="border:1px solid #999;padding:4px;color:#000000">15</td><td style="border:1px solid #999;padding:4px;color:#000000">15</td></tr>
+</table>
+<p style="color:#000000">Из стока 5 идём по дуге 4→5. В вершине 4 равенства 7 + 4 = 11 и 6 + 5 = 11 дают две ветви. Пути 1→2→4→5 и 1→3→4→5 занимают по 15 дней. Для работы 3→5 резерв равен 15 − 6 − 8 = 1 день. У остальных работ резерв нулевой.</p>
+<pre style="font-family:Courier New;color:#000000;font-size:9pt">from collections import deque
+from math import inf
+
+
+def pert(edges, source, sink):
+    vertices = sorted({v for u, v, _ in edges} | {u for u, _, _ in edges})
+    outgoing = {v: [] for v in vertices}
+    indegree = dict.fromkeys(vertices, 0)
+    for u, v, days in edges:
+        outgoing[u].append((v, days))
+        indegree[v] += 1
+    queue = deque(v for v in vertices if indegree[v] == 0)
+    order = []
+    while queue:
+        u = queue.popleft()
+        order.append(u)
+        for v, _ in outgoing[u]:
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                queue.append(v)
+    if len(order) != len(vertices):
+        raise ValueError(&quot;Для PERT требуется ациклическая сеть&quot;)
+    early = dict.fromkeys(vertices, -inf)
+    early[source] = 0
+    for u in order:
+        for v, days in outgoing[u]:
+            early[v] = max(early[v], early[u] + days)
+    late = dict.fromkeys(vertices, inf)
+    late[sink] = early[sink]
+    for u in reversed(order):
+        for v, days in outgoing[u]:
+            late[u] = min(late[u], late[v] - days)
+
+    def critical(u, path):
+        if u == sink:
+            yield path
+        else:
+            for v, days in outgoing[u]:
+                if late[v] - early[u] - days == 0:
+                    yield from critical(v, path + [v])
+
+    reserves = [(u, v, late[v] - early[u] - days) for u, v, days in edges]
+    return early, late, list(critical(source, [source])), reserves
+
+
+if __name__ == &quot;__main__&quot;:
+    edges = [(1, 2, 7), (1, 3, 6), (2, 4, 4), (3, 4, 5), (3, 5, 8), (4, 5, 4)]
+    early, late, paths, reserves = pert(edges, 1, 5)
+    print(&quot;Длительность:&quot;, early[5])
+    print(&quot;Ранние сроки:&quot;, early)
+    print(&quot;Поздние сроки:&quot;, late)
+    for path in paths:
+        print(&quot;Критический путь:&quot;, *path, sep=&quot; &quot;)
+    for u, v, reserve in reserves:
+        print(f&quot;{u} → {v}: резерв {reserve}&quot;)</pre>
+<h3 style="color:#000000">Вывод программы</h3>
+<pre style="font-family:Courier New;color:#000000;font-size:9pt">Длительность: 15
+Ранние сроки: {1: 0, 2: 7, 3: 6, 4: 11, 5: 15}
+Поздние сроки: {1: 0, 2: 7, 3: 6, 4: 11, 5: 15}
+Критический путь: 1 2 4 5
+Критический путь: 1 3 4 5
+1 → 2: резерв 0
+1 → 3: резерв 0
+2 → 4: резерв 0
+3 → 4: резерв 0
+3 → 5: резерв 1
+4 → 5: резерв 0</pre>
+</body>

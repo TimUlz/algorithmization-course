@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><body style="font-family:Arial;color:#000000;font-size:11pt">
+<h1 style="color:#000000">Тема 7.1. Понятие и классификация графов</h1>
+<p style="color:#000000">Ульзутуев Тимофей, группа 9/3-РПО-24/1. Основы алгоритмизации и программирования.</p>
+<h2 style="color:#000000">Задача 1. Вершины и рёбра</h2>
+<table style="border-collapse:collapse;font-size:10pt">
+<tr><th style="border:1px solid #999;padding:4px;color:#000000">Ребро</th><th style="border:1px solid #999;padding:4px;color:#000000">Концевые вершины</th></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">e1</td><td style="border:1px solid #999;padding:4px;color:#000000">1 и 2</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">e2</td><td style="border:1px solid #999;padding:4px;color:#000000">1 и 3</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">e3</td><td style="border:1px solid #999;padding:4px;color:#000000">2 и 4</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">e4</td><td style="border:1px solid #999;padding:4px;color:#000000">3 и 4</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">e5</td><td style="border:1px solid #999;padding:4px;color:#000000">4 и 5</td></tr>
+</table>
+<p style="color:#000000">Смежные вершины — (1, 2), (1, 3), (2, 4), (3, 4), (4, 5).</p>
+<p style="color:#000000">Несмежные вершины — (1, 4), (1, 5), (2, 3), (2, 5), (3, 5).</p>
+<p style="color:#000000">Смежные рёбра — (e1, e2), (e1, e3), (e2, e4), (e3, e4), (e3, e5), (e4, e5).</p>
+<p style="color:#000000">Несмежные рёбра — (e1, e4), (e1, e5), (e2, e3), (e2, e5).</p>
+<h2 style="color:#000000">Задача 2. Классификация</h2>
+<table style="border-collapse:collapse;font-size:10pt">
+<tr><th style="border:1px solid #999;padding:4px;color:#000000">Рисунок</th><th style="border:1px solid #999;padding:4px;color:#000000">Ориентация</th><th style="border:1px solid #999;padding:4px;color:#000000">Петли</th><th style="border:1px solid #999;padding:4px;color:#000000">Кратные рёбра</th><th style="border:1px solid #999;padding:4px;color:#000000">Вид</th></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">а</td><td style="border:1px solid #999;padding:4px;color:#000000">Неориентированный</td><td style="border:1px solid #999;padding:4px;color:#000000">Нет</td><td style="border:1px solid #999;padding:4px;color:#000000">Нет</td><td style="border:1px solid #999;padding:4px;color:#000000">Простой граф</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">б</td><td style="border:1px solid #999;padding:4px;color:#000000">Ориентированный</td><td style="border:1px solid #999;padding:4px;color:#000000">Нет</td><td style="border:1px solid #999;padding:4px;color:#000000">Нет</td><td style="border:1px solid #999;padding:4px;color:#000000">Орграф</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">в</td><td style="border:1px solid #999;padding:4px;color:#000000">Неориентированный</td><td style="border:1px solid #999;padding:4px;color:#000000">Нет</td><td style="border:1px solid #999;padding:4px;color:#000000">Нет</td><td style="border:1px solid #999;padding:4px;color:#000000">Простой граф с изолированной вершиной c</td></tr>
+<tr><td style="border:1px solid #999;padding:4px;color:#000000">г</td><td style="border:1px solid #999;padding:4px;color:#000000">Неориентированный</td><td style="border:1px solid #999;padding:4px;color:#000000">Нет</td><td style="border:1px solid #999;padding:4px;color:#000000">Да, два ребра a–b</td><td style="border:1px solid #999;padding:4px;color:#000000">Мультиграф</td></tr>
+</table>
+<p style="color:#000000">Псевдографа среди этих рисунков нет, петель ни на одном не показано.</p>
+<h2 style="color:#000000">Задача 3. Отношение делимости</h2>
+<p style="color:#000000">R = {(2, 4), (2, 6), (2, 12), (3, 6), (3, 12), (4, 12), (6, 12)}. Дуга a → b есть, если a делит b и a ≠ b.</p>
+<p style="color:#000000">Рефлексивности нет, поскольку отсутствуют петли. Симметрии нет: например, (2, 4) есть, а (4, 2) нет. Транзитивность выполняется: цепочки 2 → 4 → 12, 2 → 6 → 12 и 3 → 6 → 12 замкнуты прямыми дугами к 12. Других цепочек из двух дуг нет.</p>
+<h2 style="color:#000000">Задача 4. Отношение на {1, 2, 3, 4}</h2>
+<p style="color:#000000">R = {(1, 2), (2, 1), (1, 3), (3, 2)}. Точки со стрелками на двух верхних дугах показывают встречные направления между 1 и 2. У вершины 4 нет рёбер.</p>
+<p style="color:#000000">Отношение нерефлексивно: петель нет. Несимметрично: есть 1 → 3, а 3 → 1 отсутствует. Нетранзитивно: из 1 → 2 и 2 → 1 следовала бы петля 1 → 1, которой нет. Эквивалентности нет.</p>
+</body>
